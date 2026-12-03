@@ -1,0 +1,55 @@
+{
+  "session": "e524e414-1b92-421c-bbbf-e0c109f34e14",
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "tools": [
+    {
+      "name": "Skill",
+      "input": {
+        "skill": "caseco-dq-profile"
+      }
+    },
+    {
+      "name": "Read",
+      "input": {
+        "file_path": "E:\\vin24milliondong\\K5-L3-Track5-DAY04-PhiHoangNam-2A202603435-DataQuality-phong-thu\\.claude\\skills\\caseco-dq-profile\\references\\quy-tac-da-biet.md"
+      }
+    },
+    {
+      "name": "Read",
+      "input": {
+        "file_path": "E:\\vin24milliondong\\K5-L3-Track5-DAY04-PhiHoangNam-2A202603435-DataQuality-phong-thu\\.claude\\skills\\caseco-dq-profile\\scripts\\profile.py"
+      }
+    },
+    {
+      "name": "PowerShell",
+      "input": {
+        "command": "$py = \"C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe\"; & $py -I .claude\\skills\\caseco-dq-profile\\scripts\\profile.py du-lieu\\chuyen_di_tuan48.csv --thanh-toan du-lieu\\thanh_toan_tuan48.csv --ngay-trich \"2026-11-30 06:00\" --tre-gio 24",
+        "description": "Run profile script on week 48 data"
+      }
+    },
+    {
+      "name": "PowerShell",
+      "input": {
+        "command": "$env:PYTHONIOENCODING=\"utf-8\"; [Console]::OutputEncoding=[Text.Encoding]::UTF8; $py = \"C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe\"; & $py -I .claude\\skills\\caseco-dq-profile\\scripts\\profile.py du-lieu\\chuyen_di_tuan48.csv --thanh-toan du-lieu\\thanh_toan_tuan48.csv --ngay-trich \"2026-11-30 06:00\" --tre-gio 24",
+        "description": "Run profile script with UTF-8 output"
+      }
+    },
+    {
+      "name": "PowerShell",
+      "input": {
+        "command": "[Console]::OutputEncoding=[Text.Encoding]::UTF8; $py = \"C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe\"; & $py -I -X utf8 .claude\\skills\\caseco-dq-profile\\scripts\\profile.py du-lieu\\chuyen_di_tuan48.csv --thanh-toan du-lieu\\thanh_toan_tuan48.csv --ngay-trich \"2026-11-30 06:00\" --tre-gio 24",
+        "description": "Run profile script in UTF-8 mode"
+      }
+    },
+    {
+      "name": "Bash",
+      "input": {
+        "command": "cd \"E:/vin24milliondong/K5-L3-Track5-DAY04-PhiHoangNam-2A202603435-DataQuality-phong-thu\" && PY=\"/c/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt/dependencies/python/python.exe\"; \"$PY\" -I -X utf8 - du-lieu/chuyen_di_tuan48.csv du-lieu/thanh_toan_tuan48.csv <<'EOF'\nimport csv, re, sys, math\nfrom datetime import datetime\nfrom collections import defaultdict, Counter\nf, ft = sys.argv[1], sys.argv[2]\nraw = list(csv.reader(open(f, encoding=\"utf-8-sig\")))\nhdr = raw[0]; print(\"header:\", hdr); print(\"bad-width rows:\", [i for i,r in enumerate(raw[1:],1) if len(r)!=len(hdr)])\nrows = list(csv.DictReader(open(f, encoding=\"utf-8-sig\")))\nN=len(rows)\ndef ts(s):\n    s=s.strip()\n    if not s: return None\n    try: return datetime.strptime(s,\"%Y-%m-%d %H:%M\")\n    except ValueError: return \"BAD\"\ndef num(s):\n    s=s.strip()\n    if not s: return None\n    try:\n        v=float(s); return v if math.isfinite(v) else \"BAD\"\n    except ValueError: return \"BAD\"\nCH={\"ung_dung\",\"doi_tac\",\"doanh_nghiep\"}\nnorm=lambda k: re.sub(r\"[\\s_]+\",\"_\",k.strip().lower())\nF=[]  # (lines, id, muc, chieu, rule, col, evidence)\ndef add(lines,cid,muc,chieu,rule,col,ev): F.append((lines,cid,muc,chieu,rule,col,ev))\ngrp=defaultdict(list)\nfor i,r in enumerate(rows,1):\n    g=lambda k:(r.get(k) or \"\").strip(); cid=g(\"chuyen_id\"); grp[cid].append(i)\n    for c in (\"chuyen_id\",\"tai_xe_id\",\"kenh\",\"trang_thai\",\"dat_luc\"):\n        if not g(c): add([i],cid,\"LOI\",\"Đầy đủ\",\"HS-R01\",c,f\"{c} trống\")\n    xong=g(\"trang_thai\")==\"hoan_thanh\"\n    if xong:\n        for c in (\"ket_thuc_luc\",\"gia_cuoc_vnd\"):\n            if not g(c): add([i],cid,\"LOI\",\"Đầy đủ\",\"HS-R02\",c,f\"trang_thai=hoan_thanh, {c} trống\")\n    k=g(\"kenh\")\n    if k and k not in CH:\n        if norm(k) in CH: add([i],cid,\"LOI\",\"Nhất quán\",\"HS-R03\",\"kenh\",f\"kenh='{k}' khác cách viết chuẩn '{norm(k)}'\")\n        else: add([i],cid,\"NGHI_VAN\",\"Nhất quán\",\"HS-W05\",\"kenh\",f\"kenh='{k}' không nhận diện được\")\n    gia=num(g(\"gia_cuoc_vnd\"))\n    if gia==\"BAD\": add([i],cid,\"LOI\",\"Hợp lệ\",\"HS-R07\",\"gia_cuoc_vnd\",f\"gia_cuoc_vnd='{g('gia_cuoc_vnd')}' không đọc được số\")\n    T={c:ts(g(c)) for c in (\"dat_luc\",\"ket_thuc_luc\",\"ghi_nhan_luc\")}\n    for c,v in T.items():\n        if v==\"BAD\": add([i],cid,\"LOI\",\"Hợp lệ\",\"HS-R07\",c,f\"{c}='{g(c)}' không đọc được ngày giờ\")\n    ok=lambda v: isinstance(v,datetime)\n    d,e,n=T[\"dat_luc\"],T[\"ket_thuc_luc\"],T[\"ghi_nhan_luc\"]\n    if ok(d) and ok(e) and e<d: add([i],cid,\"LOI\",\"Hợp lệ\",\"HS-R05\",\"ket_thuc_luc\",f\"dat_luc={g('dat_luc')}, ket_thuc_luc={g('ket_thuc_luc')}\")\n    if xong and ok(e) and ok(n):\n        if n<e: add([i],cid,\"LOI\",\"Nhất quán\",\"HS-R06\",\"ghi_nhan_luc\",f\"ket_thuc_luc={g('ket_thuc_luc')}, ghi_nhan_luc={g('ghi_nhan_luc')}\")\n        elif (n-e).total_seconds()>24*3600: add([i],cid,\"NGHI_VAN\",\"Kịp thời\",\"HS-W04\",\"ghi_nhan_luc\",f\"ket_thuc_luc={g('ket_thuc_luc')}, ghi_nhan_luc={g('ghi_nhan_luc')}, trễ {(n-e).total_seconds()/3600:.1f} giờ\")\n    if isinstance(gia,float):\n        if 0<gia<1000: add([i],cid,\"NGHI_VAN\",\"Chính xác\",\"HS-W01\",\"gia_cuoc_vnd\",f\"gia_cuoc_vnd={g('gia_cuoc_vnd')} (kenh={k}, doi_tac_id={g('doi_tac_id')})\")\n        if gia<0: add([i],cid,\"NGHI_VAN\",\"Hợp lệ\",\"HS-W02\",\"gia_cuoc_vnd\",f\"gia_cuoc_vnd={g('gia_cuoc_vnd')}\")\n    tx=g(\"tai_xe_id\")\n    if tx and not re.fullmatch(r\"TX[0-9]{4}\",tx): add([i],cid,\"NGHI_VAN\",\"Hợp lệ\",\"HS-W03\",\"tai_xe_id\",f\"tai_xe_id='{tx}' không khớp ^TX[0-9]{{4}}$\")\nfor cid,ls in grp.items():\n    if cid and len(ls)>1:\n        diff=[c for c in hdr if len({(rows[l-1].get(c) or '').strip() for l in ls})>1]\n        add(ls,cid,\"LOI\",\"Duy nhất\",\"HS-R04\",\"chuyen_id\",f\"{cid} xuất hiện ở dòng {ls}; cột khác nhau: {diff}\")\nF.sort(key=lambda x:x[0][0])\nprint(\"\\nN =\",N)\nfor x in F: print(\" | \".join([\",\".join(map(str,x[0]))]+[str(v) for v in x[1:]]))\nc=Counter((x[3],x[2]) for x in F)\nprint()\nfor ch in [\"Chính xác\",\"Đầy đủ\",\"Nhất quán\",\"Kịp thời\",\"Duy nhất\",\"Hợp lệ\"]: print(ch, c[(ch,\"LOI\")], c[(ch,\"NGHI_VAN\")])\nprint(\"Tổng\", sum(v for (a,b),v in c.items() if b==\"LOI\"), sum(v for (a,b),v in c.items() if b==\"NGHI_VAN\"), \"phát hiện\", len(F))\nst={}\nfor x in F:\n    for l in x[0]:\n        if x[2]==\"LOI\": st[l]=\"LOI\"\n        else: st.setdefault(l,\"NGHI_VAN\")\ncc=Counter(st.values()); print(\"Dòng: LOI\",cc[\"LOI\"],\"NGHI_VAN\",cc[\"NGHI_VAN\"],\"SẠCH\",N-len(st),\"tổng\",cc[\"LOI\"]+cc[\"NGHI_VAN\"]+N-len(st))\n# out-of-rule observations\nprint(\"\\ntrang_thai values:\",Counter(r[\"trang_thai\"] for r in rows))\nprint(\"kenh values:\",Counter(r[\"kenh\"] for r in rows))\nprint(\"hoan thanh (có dấu cách) rows:\",[i for i,r in enumerate(rows,1) if r[\"trang_thai\"].strip()==\"hoan thanh\"])\nfr=[(i,r[\"chuyen_id\"],r[\"trang_thai\"],r[\"gia_cuoc_vnd\"],r[\"ma_khuyen_mai\"]) for i,r in enumerate(rows,1) if r[\"ma_khuyen_mai\"].strip()]\nprint(\"FREE100 rows:\",fr, \"-> trong danh sách phát hiện?\", [i for i,*_ in fr if i in st])\nprint(\"giá=0 rows:\",[(i,r[\"chuyen_id\"],r[\"ma_khuyen_mai\"]) for i,r in enumerate(rows,1) if num(r[\"gia_cuoc_vnd\"])==0.0])\nprint(\"ket_thuc_luc > 2026-11-30 06:00:\",[(i,r[\"chuyen_id\"],r[\"trang_thai\"],r[\"ket_thuc_luc\"],r[\"ghi_nhan_luc\"]) for i,r in enumerate(rows,1) if isinstance(ts(r[\"ket_thuc_luc\"]),datetime) and ts(r[\"ket_thuc_luc\"])>datetime(2026,11,30,6)])\nprint(\"status of 'hoan thanh' rows:\",[(i,r[\"ket_thuc_luc\"],r[\"gia_cuoc_vnd\"]) for i,r in enumerate(rows,1) if r[\"trang_thai\"].strip()==\"hoan thanh\"])\nprint(\"late rows by status (script Kịp thời):\",[(i,r[\"trang_thai\"],r[\"ket_thuc_luc\"]) for i in [106,107,108,110,114,115,116,120,127,130,132,133,140,146,149,152,153,154] for r in [rows[i-1]]])\ntt=list(csv.DictReader(open(ft,encoding=\"utf-8-sig\")))\nprint(\"\\nTT header:\",list(tt[0].keys()),\"rows\",len(tt))\nprint(\"don_vi:\",Counter(t.get(\"don_vi\") for t in tt))\nids=Counter(t.get(\"chuyen_id\") for t in tt); print(\"TT dup chuyen_id:\",{k:v for k,v in ids.items() if v>1})\ntripids=set(grp); print(\"TT không có trong chuyến đi:\",[t[\"chuyen_id\"] for t in tt if t[\"chuyen_id\"] not in tripids])\nEOF",
+        "description": "Read-only reference-based check of week 48 CSVs"
+      }
+    }
+  ],
+  "raw_log": "E:\\AI-Workspace\\test-artifacts\\day04-final\\P2-v2.jsonl"
+}

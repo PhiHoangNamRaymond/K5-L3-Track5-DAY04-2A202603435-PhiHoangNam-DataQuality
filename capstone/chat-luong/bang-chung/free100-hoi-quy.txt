@@ -1,0 +1,1 @@
+PASS 6 FREE100 boundary cases: free ride allowed; negative/NULL FREE100 detected; zero without promo detected; positive fare allowed; cancelled ride excluded; timestamp parameter accepted.

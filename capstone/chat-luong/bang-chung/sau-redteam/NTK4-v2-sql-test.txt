@@ -1,0 +1,1 @@
+PASS actual model SQL: 6 boundary cases; exact zero/FREE100 exception; negative and NULL still detected; cancelled rides excluded.

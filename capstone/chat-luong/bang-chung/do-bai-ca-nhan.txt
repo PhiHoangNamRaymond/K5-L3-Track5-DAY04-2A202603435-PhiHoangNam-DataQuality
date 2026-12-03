@@ -1,0 +1,15 @@
+{
+  "DQ-R17": 0,
+  "DQ-R09": 3,
+  "timeliness": {
+    "scope": "Successful payments for completed trips with a unique trip reference; transaction time, not warehouse arrival time",
+    "eligible_rows": 316,
+    "violations": 0,
+    "threshold_hours": [
+      0,
+      24
+    ],
+    "pass_percent": 100.0,
+    "unmeasurable_when_empty": false
+  }
+}

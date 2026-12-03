@@ -1,0 +1,167 @@
+[
+  {
+    "table": "chuyen_di",
+    "column": "trang_thai",
+    "predicate": "ngoài danh sách",
+    "rows": [
+      "2",
+      "139",
+      "261"
+    ]
+  },
+  {
+    "table": "chuyen_di",
+    "column": "tai_xe_id",
+    "predicate": "không đúng mẫu",
+    "rows": [
+      "12",
+      "31",
+      "72",
+      "94",
+      "197"
+    ]
+  },
+  {
+    "table": "chuyen_di",
+    "column": "ket_thuc_luc",
+    "predicate": "trước lúc đặt",
+    "rows": [
+      "39",
+      "129",
+      "287",
+      "336"
+    ]
+  },
+  {
+    "table": "chuyen_di",
+    "column": "gia_cuoc_vnd",
+    "predicate": "chuyến hoàn thành thiếu",
+    "rows": [
+      "78",
+      "125",
+      "184",
+      "207",
+      "229",
+      "290"
+    ]
+  },
+  {
+    "table": "chuyen_di",
+    "column": "tai_xe_id",
+    "predicate": "chuyến hoàn thành thiếu",
+    "rows": [
+      "98",
+      "109",
+      "119",
+      "321"
+    ]
+  },
+  {
+    "table": "chuyen_di",
+    "column": "gia_cuoc_vnd",
+    "predicate": "giá cước âm",
+    "rows": [
+      "104",
+      "243"
+    ]
+  },
+  {
+    "table": "chuyen_di",
+    "column": "ghi_nhan_luc",
+    "predicate": "vào kho trễ",
+    "rows": [
+      "106",
+      "107",
+      "108",
+      "110",
+      "114",
+      "115",
+      "116",
+      "120",
+      "127",
+      "130",
+      "132",
+      "133",
+      "140",
+      "146",
+      "149",
+      "152",
+      "153",
+      "154"
+    ]
+  },
+  {
+    "table": "chuyen_di",
+    "column": "kenh",
+    "predicate": "ngoài danh sách",
+    "rows": [
+      "136",
+      "155",
+      "248",
+      "265",
+      "354"
+    ]
+  },
+  {
+    "table": "chuyen_di",
+    "column": "gia_cuoc_vnd",
+    "predicate": "quá nhỏ",
+    "rows": [
+      "150",
+      "193",
+      "232",
+      "308"
+    ]
+  },
+  {
+    "table": "chuyen_di",
+    "column": "chuyen_id",
+    "predicate": "trùng với dòng",
+    "rows": [
+      "182",
+      "222",
+      "332"
+    ]
+  },
+  {
+    "table": "chuyen_di",
+    "column": "ket_thuc_luc",
+    "predicate": "ở tương lai",
+    "rows": [
+      "324",
+      "357"
+    ]
+  },
+  {
+    "table": "thanh_toan",
+    "column": "don_vi",
+    "predicate": "không phải VND",
+    "rows": [
+      "TT:10",
+      "TT:36",
+      "TT:56",
+      "TT:64",
+      "TT:76",
+      "TT:78",
+      "TT:133",
+      "TT:173",
+      "TT:192",
+      "TT:194",
+      "TT:205",
+      "TT:210",
+      "TT:244",
+      "TT:245",
+      "TT:271"
+    ]
+  },
+  {
+    "table": "thanh_toan",
+    "column": "so_tien",
+    "predicate": "lệch giá cước",
+    "rows": [
+      "TT:34",
+      "TT:84",
+      "TT:277"
+    ]
+  }
+]

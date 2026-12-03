@@ -22,19 +22,15 @@ Chép bảng RACI nhóm làm ở Ngày 2 vào đây ở Ngày 12.
 
 ## Lineage và chất lượng dữ liệu
 
-Điền ở Ngày 4.
-
-> Thay dòng "Điền ở Ngày 4." bằng các ý dưới đây, mỗi ý một gạch đầu dòng, không để lại "…":
->
-> - Owner chương trình chất lượng dữ liệu (chức danh): <một chức danh, không phải đơn vị hay Data Engineering>
-> - CDE trọng yếu và số quy tắc của mỗi CDE: <từ capstone/chat-luong/quy-tac-cde.md>
-> - Mức sự cố 1/2/3 và SLA khoanh vùng: <từ capstone/chat-luong/sla.csv>
-> - Quy tắc nào chặn pipeline, quy tắc nào chỉ cảnh báo, và vì sao: <...>
-> - Lineage cột và thay đổi nguồn nguy hiểm nhất: <link capstone/chat-luong/lineage-cot.md>
-> - Hợp đồng với bên cung cấp: số ngày báo trước khi đổi kiểu hoặc đơn vị: <...>
-> - Chi phí một lỗi theo quy tắc 1-10-100 (phòng ngừa, sửa, để lọt): <một ví dụ của CaseCo>
-> - Kết quả do trợ lý AI nháp được duyệt thế nào (skill caseco-dq-rule, caseco-dq-incident): <...>
-> - Nhịp rà quy tắc và ngưỡng: <...>
+- Owner chương trình chất lượng dữ liệu (chức danh): Trưởng khối Vận hành
+- CDE trọng yếu và số quy tắc: gia_cuoc_vnd 3, trang_thai 2, tai_xe_id 2, kenh 1, so_tien 2, don_vi 1; bổ trợ chuyen_id 1, ket_thuc_luc 3, ghi_nhan_luc 2, dat_luc 1 (18 tổng cộng).
+- Mức sự cố 1/2/3 và SLA khoanh vùng: 8/24/80 giờ làm việc tương ứng 1/3/10 ngày làm việc với 8 giờ/ngày; đồng hồ dừng ngoài giờ làm việc. Bản đề xuất, chưa phê duyệt. Xem `capstone/chat-luong/sla.csv`.
+- Chặn mọi quy tắc trừ DQ-R02/R06/R12 chỉ cảnh báo vì ngưỡng/mẫu quan sát cần đối soát. Chặn bảo vệ doanh thu và thưởng, không xóa bản ghi nguồn.
+- Lineage cột và thay đổi nguồn nguy hiểm nhất: `capstone/chat-luong/lineage-cot.md`; đổi VND sang nghìn VND vẫn cùng kiểu integer.
+- Hợp đồng với bên cung cấp: 14 ngày báo trước thay đổi kiểu, đơn vị, miền trạng thái; xem `capstone/chat-luong/hop-dong-chat-luong.md`.
+- Chi phí 1-10-100 CaseCo: giả định 10.000 VND kiểm một lô ở nguồn, 100.000 VND đối soát lại trong kho, 1.000.000 VND xử lý chốt thưởng sai; là ước lượng minh họa, không phải chi phí thực tế đã đo.
+- Nháp AI được duyệt: Codex ghi nguồn; owner xác nhận ngưỡng/ý nghĩa và nhóm đối chiếu bằng chứng SQL trước áp dụng. Skill incident không đóng sự cố khi chưa đủ dữ kiện. Chưa ghi nhận phê duyệt ở lần hoàn thiện này.
+- Nhịp rà: chạy mỗi ngày 06:00 và trước bước 4 thứ Hai 07:00; rà ngưỡng mỗi tuần, kiểm thử hồi quy khi nguồn đổi hợp đồng.
 
 ## Bảo vệ dữ liệu cá nhân
 

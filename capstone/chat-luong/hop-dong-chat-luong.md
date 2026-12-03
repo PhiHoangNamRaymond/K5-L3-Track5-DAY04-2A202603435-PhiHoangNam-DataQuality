@@ -1,28 +1,20 @@
-# Hợp đồng chất lượng dữ liệu · nguồn chuyến đi và thanh toán · Nhóm …
+# Hợp đồng chất lượng · bản đề xuất lab
 
-> Mốc: trước buổi Ngày 5. Hợp đồng là cam kết giữa bên sinh dữ liệu (ứng dụng, hệ thống thanh toán) và bên dùng
-> (Data Engineering, báo cáo doanh thu, mô hình tài xế). Mỗi cột ghi kiểu, đơn vị hoặc định dạng, miền giá trị hợp lệ,
-> mã quy tắc trong `quy-tac-cde.md` kiểm cột đó, và chiều theo chuẩn ODCS (Open Data Contract Standard):
-> `accuracy`, `completeness`, `conformity`, `consistency`, `coverage`, `timeliness`, `uniqueness` (có thể ghi nhiều, cách nhau dấu phẩy).
-
-**Bên cung cấp:** …
-**Bên sử dụng:** …
-**Owner hợp đồng (chức danh):** …
+**Bên cung cấp:** Ứng dụng chuyến đi và hệ thống thanh toán CaseCo.
+**Bên sử dụng:** Data Engineering, Phân tích kinh doanh, Khoa học dữ liệu.
+**Owner hợp đồng (chức danh):** Trưởng khối Vận hành cho chuyến đi; Trưởng khối Tài chính cho thanh toán, theo owners.md; thanh toán còn chờ nhóm xác nhận.
 
 | Cột | Kiểu | Đơn vị hoặc định dạng | Miền giá trị hợp lệ | Quy tắc (mã) | Chiều ODCS |
 |---|---|---|---|---|---|
-| chuyen_di.gia_cuoc_vnd | … | … | … | … | … |
-| chuyen_di.trang_thai | … | … | … | … | … |
-| chuyen_di.tai_xe_id | … | … | … | … | … |
-| chuyen_di.kenh | … | … | … | … | … |
-| thanh_toan.so_tien | … | … | … | … | … |
-| thanh_toan.don_vi | … | … | … | … | … |
+| chuyen_di.gia_cuoc_vnd | INTEGER nullable theo trạng thái | VND, không nghìn VND | >=0; bắt buộc khi hoàn thành; 0 FREE100 hợp lệ; 0<giá<5000 cần đối soát | DQ-R01 DQ-R02 DQ-R13 | completeness accuracy conformity |
+| chuyen_di.trang_thai | TEXT NOT NULL | mã chuẩn | hoan_thanh, huy; bổ sung miền phải báo trước | DQ-R03 DQ-R04 | completeness consistency |
+| chuyen_di.tai_xe_id | TEXT | TX và 4 chữ số, mẫu cần xác nhận | bắt buộc ở chuyến hoàn thành; khác mẫu chỉ cảnh báo | DQ-R05 DQ-R06 | completeness conformity |
+| chuyen_di.kenh | TEXT NOT NULL | mã chuẩn | ung_dung, doi_tac, doanh_nghiep | DQ-R07 | consistency |
+| thanh_toan.so_tien | INTEGER | VND | >=0 khi thành công; lệch giá tối đa 1000 VND theo giả định thu đủ | DQ-R09 DQ-R17 | consistency conformity |
+| thanh_toan.don_vi | TEXT NOT NULL | mã tiền tệ | VND | DQ-R08 | conformity |
 
 ## Thay đổi và vi phạm
 
-**Số ngày báo trước khi đổi kiểu hoặc đơn vị:** …
-**Khi bên cung cấp vi phạm hợp đồng, ai quyết định chặn pipeline:** …
-**dbt contract có bắt được đổi đơn vị không:** …
-
-> Gợi ý cho câu cuối: dbt model contract kiểm tên cột và kiểu dữ liệu lúc build. Nếu `so_tien` vẫn là số nguyên
-> nhưng tính theo nghìn đồng thì sao? Phần nào của hợp đồng ở trên mới bắt được?
+**Số ngày báo trước khi đổi kiểu hoặc đơn vị:** 14
+**Khi bên cung cấp vi phạm hợp đồng, ai quyết định chặn pipeline:** Owner CDE trong owners.md duyệt chính sách chặn; custodian thực thi quy tắc trước công bố, lưu lô thô và thông báo owner. Bản này là đề xuất, chưa ký kết.
+**dbt contract có bắt được đổi đơn vị không:** Không nếu chỉ kiểm tên và kiểu: 47 và 47000 đều là INTEGER. Cần kiểm miền don_vi (R08), đối soát giá (R09) và kiểm độ lớn (R02, nghi vấn). Không coi heuristic giá nhỏ là chứng cứ giá thật.

@@ -1,0 +1,15 @@
+{
+  "session": "76deb055-1709-4fde-91be-cf23ea0c14f4",
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "tools": [
+    {
+      "name": "Skill",
+      "input": {
+        "skill": "caseco-dq-incident"
+      }
+    }
+  ],
+  "raw_log": "E:\\AI-Workspace\\test-artifacts\\day04-score90\\NTK5.jsonl"
+}

@@ -1,0 +1,9 @@
+{
+  "du-lieu/chuyen_di_10_dong.csv": "abdf88af38f14704753c82c2fcc9603f73cd92ed028892a35260400dc6730fb1",
+  "du-lieu/chuyen_di_tuan48.csv": "d871f52ecf1564c210d94414d0860974646588a5e609c03616910b517dcc1f85",
+  "du-lieu/sql/01_stg_chuyen_di.sql": "1e63f311d99b56858ef14dfeb2aff1a18aebc354be3d8f1a03c8995291495aa6",
+  "du-lieu/sql/02_stg_thanh_toan.sql": "3512ec7acdd69a3247e921adec104f8adc30c613476abfac70c8b084add6fe47",
+  "du-lieu/sql/03_doanh_thu_theo_kenh.sql": "1ff81926ece6cdc28137c97c2693d370dd8d2834751361703793fedd0dd9d4a3",
+  "du-lieu/sql/04_dac_trung_tai_xe.sql": "e687b8edb247eb37d5be12eb1044a1d5dae9322a27d1371834d334d058d14f2a",
+  "du-lieu/thanh_toan_tuan48.csv": "a1a39917fab3968e4a83c92e86d8a9d4adeb5383f18f72cec3badc769640351a"
+}

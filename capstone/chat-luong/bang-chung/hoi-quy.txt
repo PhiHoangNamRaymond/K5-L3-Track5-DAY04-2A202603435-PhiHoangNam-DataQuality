@@ -1,0 +1,4 @@
+PASS clean month=1: 18 rules zero; FREE100 and cancelled trip allowed
+PASS clean month=7: 18 rules zero; FREE100 and cancelled trip allowed
+PASS clean month=12: 18 rules zero; FREE100 and cancelled trip allowed
+PASS 54 injected faults across 3 changed weeks; tolerance boundary and ambiguous JOIN; all read-only rule calls succeeded

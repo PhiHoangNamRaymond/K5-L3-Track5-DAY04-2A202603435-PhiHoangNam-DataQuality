@@ -1,0 +1,40 @@
+Mốc trước buổi Ngày 5
+  [OK] capstone/skills/caseco-dq-profile/SKILL.md
+  [OK] capstone/skills/caseco-dq-rule/SKILL.md
+  [OK] capstone/skills/caseco-dq-incident/SKILL.md
+  [OK] capstone/skills/caseco-dq-rule/references/owners.md
+  [OK] capstone/skills/kiem-thu.md
+  [OK] ngay-04/san-loi-10-dong.md
+  [OK] ngay-04/lab-4-skill-off.md
+  [OK] ngay-04/nhat-ky-su-co.md
+  [OK] capstone/chat-luong/quy-tac-cde.md
+  [OK] capstone/chat-luong/dq_rules.sql
+  [OK] capstone/chat-luong/sla.csv
+  [OK] capstone/chat-luong/lineage-cot.md
+  [OK] capstone/chat-luong/hop-dong-chat-luong.md
+  [OK] capstone/van-hanh/charter-v0.md
+  [OK] capstone/van-hanh/muc-truong-thanh.md
+  Kết quả trên dữ liệu tuần 48 (số dòng vi phạm):
+    DQ-R01 | Đầy đủ | chuyen_di.gia_cuoc_vnd → 6
+    DQ-R02 | Chính xác | chuyen_di.gia_cuoc_vnd → 4
+    DQ-R03 | Đầy đủ | chuyen_di.trang_thai → 0
+    DQ-R04 | Nhất quán | chuyen_di.trang_thai → 3
+    DQ-R05 | Đầy đủ | chuyen_di.tai_xe_id → 4
+    DQ-R06 | Hợp lệ | chuyen_di.tai_xe_id → 5
+    DQ-R07 | Nhất quán | chuyen_di.kenh → 5
+    DQ-R08 | Hợp lệ | thanh_toan.don_vi → 15
+    DQ-R09 | Nhất quán | thanh_toan.so_tien → 3
+    DQ-R10 | Duy nhất | chuyen_di.chuyen_id → 6
+    DQ-R11 | Hợp lệ | chuyen_di.ket_thuc_luc → 4
+    DQ-R12 | Kịp thời | chuyen_di.ghi_nhan_luc → 18
+    DQ-R13 | Hợp lệ | chuyen_di.gia_cuoc_vnd → 2
+    DQ-R14 | Hợp lệ | chuyen_di.ket_thuc_luc → 2
+    DQ-R15 | Đầy đủ | chuyen_di.ket_thuc_luc → 0
+    DQ-R16 | Nhất quán | chuyen_di.ghi_nhan_luc → 2
+    DQ-R17 | Hợp lệ | thanh_toan.so_tien → 0
+    DQ-R18 | Hợp lệ | chuyen_di.dat_luc → 0
+  [CẢNH BÁO] DQ-R03 không bắt được dòng nào ở tuần 48; kiểm lại điều kiện hoặc ghi lý do trong thẻ
+  [CẢNH BÁO] DQ-R15 không bắt được dòng nào ở tuần 48; kiểm lại điều kiện hoặc ghi lý do trong thẻ
+  [CẢNH BÁO] DQ-R17 không bắt được dòng nào ở tuần 48; kiểm lại điều kiện hoặc ghi lý do trong thẻ
+  [CẢNH BÁO] DQ-R18 không bắt được dòng nào ở tuần 48; kiểm lại điều kiện hoặc ghi lý do trong thẻ
+Sẵn sàng nộp

@@ -1,0 +1,12 @@
+Mốc cuối buổi
+  [OK] capstone/skills/caseco-dq-profile/SKILL.md
+  [OK] capstone/skills/caseco-dq-rule/SKILL.md
+  [OK] capstone/skills/caseco-dq-incident/SKILL.md
+  [OK] capstone/skills/caseco-dq-rule/references/owners.md
+  [OK] capstone/skills/kiem-thu.md
+  [OK] ngay-04/san-loi-10-dong.md
+  [OK] ngay-04/lab-4-skill-off.md
+  [OK] ngay-04/nhat-ky-su-co.md
+  [OK] capstone/chat-luong/quy-tac-cde.md
+Sẵn sàng nộp
+Trước buổi Ngày 5, chạy lại với --ngay-5

@@ -1,0 +1,29 @@
+{
+  "scope": "Synthetic controlled experiment in memory; original SQL unchanged. Same 47000 VND economic value represented using different units.",
+  "clean": {
+    "amount": 47000,
+    "unit": "VND",
+    "revenue_vnd": 47000,
+    "R08_violations": 0,
+    "pipeline_steps": [
+      "01_stg_chuyen_di.sql",
+      "02_stg_thanh_toan.sql",
+      "03_doanh_thu_theo_kenh.sql",
+      "04_dac_trung_tai_xe.sql"
+    ]
+  },
+  "unit_changed": {
+    "amount": 47,
+    "unit": "nghin_VND",
+    "revenue_vnd": 47,
+    "R08_violations": 1,
+    "pipeline_steps": [
+      "01_stg_chuyen_di.sql",
+      "02_stg_thanh_toan.sql",
+      "03_doanh_thu_theo_kenh.sql",
+      "04_dac_trung_tai_xe.sql"
+    ]
+  },
+  "conclusion": "Original pipeline succeeds but sums unlike units without a guard. R08 detects the changed unit; enforcing the proposed gate before publication prevents release."
+}
+PASS original pipeline unit-change mechanism and proposed R08 guard
